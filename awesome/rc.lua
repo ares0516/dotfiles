@@ -6,7 +6,8 @@ local gears = require("gears")
 local awful = require("awful")
 local beautiful = require("beautiful")
 
--- 
+-- Error handler
+require("main.error-handling")
 
 modkey = "Mod4"
 
