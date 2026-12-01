@@ -14,9 +14,11 @@ RC.vars = require("main.user-variables")
 
 local main = {
     layouts = require("main.layouts"),
+    tags = require("main.tags")
 }
 
 RC.layouts = main.layouts()
+RC.tags = main.tags()
 
 modkey = RC.vars.modkey
 
