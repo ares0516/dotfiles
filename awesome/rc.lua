@@ -9,7 +9,16 @@ local beautiful = require("beautiful")
 -- Error handler
 require("main.error-handling")
 
-modkey = "Mod4"
+RC = {}
+RC.vars = require("main.user-variables")
+
+local main = {
+    layouts = require("main.layouts"),
+}
+
+RC.layouts = main.layouts()
+
+modkey = RC.vars.modkey
 
 
 
