@@ -1,0 +1,2 @@
+# dotfiles
+awesomewm dotfiles
