@@ -22,6 +22,13 @@ local main = {
     rules = require("main.rules"),
 }
 
+local bindings = {
+    globalkeys = require("binding.globalkeys"),
+    clientkeys = require("binding.clientkeys"),
+    globalbuttons = require("binding.globalbuttons"),
+    clientbuttons = require("binding.clientbuttons"),
+}
+
 RC.layouts = main.layouts()
 RC.tags = main.tags()
 RC.main_menu = main.menu()
