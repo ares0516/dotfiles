@@ -4,6 +4,7 @@ local awful = require("awful")
 local hotkeys_popup = require("awful.hotkeys_popup")
 
 local _M = {}
+local modkey = RC.vars.modkey
 
 ---------------------------------------------------------------------------
 
@@ -20,16 +21,20 @@ function _M.get()
                   {description = "quit awesome", group = "awesome"})
     )
 
-    -- Tag browsing
-
     -- Layout manipulation
 
-    -- Promot 
+    -- Standard program
+    globalkeys = gears.table.join(globalkeys,
+        awful.key({ modkey,           }, "Return", function () awful.spawn(RC.vars.terminal) end,
+                  {description = "open a terminal", group = "launcher"})
+    )
+    -- Prompt
 
-    -- Resize and Move
+    -- Menubar
 
     return globalkeys
 end
+
 
 ---------------------------------------------------------------------------
 

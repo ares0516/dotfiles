@@ -5,7 +5,7 @@ local _M = {}
 
 -----------------------------------------------------------------------
 
-function _M.get ()
+function _M.get()
     local layouts = {
         awful.layout.suit.floating,
         awful.layout.suit.tile,
@@ -18,7 +18,11 @@ function _M.get ()
         awful.layout.suit.spiral.dwindle,
         awful.layout.suit.max,
         awful.layout.suit.max.fullscreen,
-        awful.layout.suit.magnifier
+        awful.layout.suit.magnifier,
+        awful.layout.suit.corner.nw,
+        -- awful.layout.suit.corner.ne,
+        -- awful.layout.suit.corner.sw,
+        -- awful.layout.suit.corner.se,
     }
     return layouts
 end

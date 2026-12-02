@@ -24,3 +24,7 @@ function _M.get(globalkeys)
   end
   return globalkeys
 end
+
+---------------------------------------------------------------------------
+
+return setmetatable({}, { __call = function(_, ...) return _M.get(...) end })
