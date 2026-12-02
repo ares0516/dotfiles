@@ -27,6 +27,7 @@ local bindings = {
     clientkeys = require("binding.clientkeys"),
     globalbuttons = require("binding.globalbuttons"),
     clientbuttons = require("binding.clientbuttons"),
+    bindtotags = require("binding.bindtotags"),
 }
 
 awful.rules.rules = main.rules(bindings.clientkeys, bindings.clientbuttons) -- Set rules
@@ -36,6 +37,7 @@ RC.tags = main.tags()
 RC.main_menu = main.menu()
 RC.launcher = awful.widget.launcher({ image = beautiful.awesome_icon, menu = RC.main_menu })
 RC.globalkeys = bindings.globalkeys()
+RC.globalkeys = bindings.bindtotags(RC.globalkeys) -- Bind keys to tags
 RC.globalbuttons = bindings.globalbuttons()
 RC.clientkeys = bindings.clientkeys()
 RC.clientbuttons = bindings.clientbuttons()
@@ -48,8 +50,6 @@ modkey = RC.vars.modkey
 
 
 
--- Set keys
+-- Set root
 root.keys(RC.globalkeys)
-
--- Set buttons
 root.buttons(RC.globalbuttons)
