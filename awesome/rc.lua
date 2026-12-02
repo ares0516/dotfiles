@@ -37,8 +37,10 @@ RC.main_menu = main.menu()
 RC.launcher = awful.widget.launcher({ image = beautiful.awesome_icon, menu = RC.main_menu })
 RC.globalkeys = bindings.globalkeys()
 RC.globalbuttons = bindings.globalbuttons()
+RC.clientkeys = bindings.clientkeys()
+RC.clientbuttons = bindings.clientbuttons()
 
-awful.rules.rules = main.rules(clientkeys, clientbuttons) -- Set rules
+awful.rules.rules = main.rules(RC.clientkeys, RC.clientbuttons) -- Set rules
 
 -- menubar.utils.terminal = RC.vars.terminal -- Set the terminal for applications that require it
 
