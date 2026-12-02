@@ -29,6 +29,8 @@ local bindings = {
     clientbuttons = require("binding.clientbuttons"),
 }
 
+awful.rules.rules = main.rules(bindings.clientkeys, bindings.clientbuttons) -- Set rules
+
 RC.layouts = main.layouts()
 RC.tags = main.tags()
 RC.main_menu = main.menu()
