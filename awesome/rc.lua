@@ -15,10 +15,15 @@ RC.vars = require("main.user-variables")
 local main = {
     layouts = require("main.layouts"),
     tags = require("main.tags")
+    menu = require("main.menu")
 }
 
 RC.layouts = main.layouts()
 RC.tags = main.tags()
+RC.main_menu = main.menu()
+RC.launcher = awful.widget.launcher({ image = beautiful.awesome_icon, menu = RC.main_menu })
+
+menubar.utils.terminal = RC.vars.terminal -- Set the terminal for applications that require it
 
 modkey = RC.vars.modkey
 
@@ -29,3 +34,6 @@ root.keys(gears.table.join(
     awful.key({ modkey,           }, "q", awesome.quit,
               {description = "quit awesome", group = "awesome"})
 ))
+
+
+awful.util.run_once("wezterm")
