@@ -6,6 +6,9 @@ local gears = require("gears")
 local awful = require("awful")
 local beautiful = require("beautiful")
 
+-- Signals
+require("main.signals")
+
 -- Error handler
 require("main.error-handling")
 
@@ -26,7 +29,7 @@ RC.launcher = awful.widget.launcher({ image = beautiful.awesome_icon, menu = RC.
 
 awful.rules.rules = main.rules(clientkeys, clientbuttons) -- Set rules
 
-menubar.utils.terminal = RC.vars.terminal -- Set the terminal for applications that require it
+-- menubar.utils.terminal = RC.vars.terminal -- Set the terminal for applications that require it
 
 modkey = RC.vars.modkey
 
@@ -37,6 +40,3 @@ root.keys(gears.table.join(
     awful.key({ modkey,           }, "q", awesome.quit,
               {description = "quit awesome", group = "awesome"})
 ))
-
-
-awful.util.run_once("wezterm")
