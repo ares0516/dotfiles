@@ -35,6 +35,8 @@ RC.layouts = main.layouts()
 RC.tags = main.tags()
 RC.main_menu = main.menu()
 RC.launcher = awful.widget.launcher({ image = beautiful.awesome_icon, menu = RC.main_menu })
+RC.globalkeys = bindings.globalkeys()
+RC.globalbuttons = bindings.globalbuttons()
 
 awful.rules.rules = main.rules(clientkeys, clientbuttons) -- Set rules
 
@@ -45,7 +47,7 @@ modkey = RC.vars.modkey
 
 
 -- Set keys
-root.keys(gears.table.join(
-    awful.key({ modkey,           }, "q", awesome.quit,
-              {description = "quit awesome", group = "awesome"})
-))
+root.keys(RC.globalkeys)
+
+-- Set buttons
+root.buttons(RC.globalbuttons)
